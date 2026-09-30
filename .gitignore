@@ -1,10 +1,24 @@
+TF/.terraform/
+
+TF/.terraform.lock.hcl
+
+TF/terraform.tfstate.backup
+TF/spidy2.pem
+
+
+
+*.pem
+
+
+*.tfstate
+*.tfvars
+
+Readme.md
+
 .terraform/
 
+.terraform.lock.hcl
 
-TF/rm.txt
-
-TF/.terraform/
-TF/terraform.tfstate
-TF/terraform.tfstate.backup
-TF/*.tfvars
-TF/*.pem
+terraform.tfstate.backup
+spidy2.pem
+.terraform/

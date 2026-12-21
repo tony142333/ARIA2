@@ -48,7 +48,7 @@ resource "aws_instance" "aria2" {
   user_data = local.selected_userdata
 
   root_block_device {
-    volume_size = 60
+    volume_size = 75
     volume_type = "gp3"
     encrypted   = true
   }

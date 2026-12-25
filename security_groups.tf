@@ -63,3 +63,14 @@ resource "aws_security_group_rule" "stream_grabber_web" {
   security_group_id = aws_security_group.aria2.id
   description       = "Stream Grabber Web Console UI access"
 }
+
+resource "aws_security_group_rule" "ytdlp_web" {
+  type              = "ingress"
+  from_port         = 8090
+  to_port           = 8090
+  protocol          = "tcp"
+  cidr_blocks       = [var.allowed_web_cidr]
+  security_group_id = aws_security_group.aria2.id
+  description       = "yt-dlp page"
+}
+

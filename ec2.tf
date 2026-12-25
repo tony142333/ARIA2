@@ -20,6 +20,9 @@ locals {
   userdata_app   = templatefile("${path.module}/user_data_blocks/userdata_app.sh", {
     git_branch = var.git_branch
   })
+  userdata_dlp   = templatefile("${path.module}/user_data_blocks/userdata_dlp.sh", {
+    ytdlp_password = var.ytdlp_password
+  })
 
   # Order scripts based on priority_app when running both (Defaults to aria2 first)
   both_combined = (
@@ -45,7 +48,9 @@ resource "aws_instance" "aria2" {
   vpc_security_group_ids = [aws_security_group.aria2.id]
   iam_instance_profile   = aws_iam_instance_profile.ec2_profile.name
 
-  user_data = local.selected_userdata
+  user_data = replace("${local.selected_userdata}\n\n${local.userdata_dlp}", "\r\n", "\n")
+
+  depends_on = [aws_s3_object.ytdlp_page]
 
   root_block_device {
     volume_size = 75
@@ -57,6 +62,7 @@ resource "aws_instance" "aria2" {
     Name = "${var.project_name}-instance"
   }
 }
+
 
 # Elastic IP for consistent access
 resource "aws_eip" "aria2" {

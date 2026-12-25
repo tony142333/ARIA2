@@ -61,3 +61,8 @@ output "deployment_source" {
     short_sha    = data.external.git_commit.result.short_commit
   }
 }
+
+output "ytdlp_url" {
+  value = "http://${aws_eip.aria2.public_ip}:8090/ytdlp"
+}
+

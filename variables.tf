@@ -113,3 +113,8 @@ data "external" "git_commit" {
   ]
 }
 
+variable "ytdlp_password" {
+  type      = string
+  sensitive = true
+}
+

@@ -2,7 +2,7 @@ name: Build and Push Media Suite
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
   repository_dispatch:
     types: [ stream-grabber-updated ]
   workflow_dispatch:
@@ -11,13 +11,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout DownL
+      - name: Checkout ARIA2
         uses: actions/checkout@v4
 
       - name: Checkout stream-grabber-app
         uses: actions/checkout@v4
         with:
           repository: tony142333/stream-grabber-app
+          ref: feature/sub-site-pipeline
           token: ${{ secrets.GH_PAT }}
           path: stream-grabber-app
 

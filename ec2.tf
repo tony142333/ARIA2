@@ -53,7 +53,7 @@ resource "aws_instance" "aria2" {
   depends_on = [aws_s3_object.ytdlp_page]
 
   root_block_device {
-    volume_size = 75
+    volume_size = 15
     volume_type = "gp3"
     encrypted   = true
   }
